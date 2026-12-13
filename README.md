@@ -7,4 +7,4 @@ date, GPS and description back into the photos.
 - HEIC and videos: file date only (Android's ExifInterface can't write them).
 - Unmatched files are listed in `unmatched.txt` in the output folder.
 
-Get the APK: Actions tab → latest "Build APK" run → Artifacts → TakeoutFix-apk.
+Get the APK: Releases → "Takeout Fix (latest build)" → TakeoutFix.apk.
