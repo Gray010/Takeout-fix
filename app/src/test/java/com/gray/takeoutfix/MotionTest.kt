@@ -25,8 +25,8 @@ class MotionTest {
             seg(0xE1, xmpHdr + "<old/>".toByteArray()) +
             seg(0xDB, ByteArray(10)) +
             byteArrayOf(0xFF.toByte(), 0xDA.toByte()) + "SCANDATA".toByteArray() + byteArrayOf(0xFF.toByte(), 0xD9.toByte())
-        val f = File.createTempFile("t", ".jpg").apply { writeBytes(jpg) }
-        val v = File.createTempFile("t", ".mp4").apply { writeBytes("VIDEO".toByteArray()) }
+        val f = File.createTempFile("tfx", ".jpg").apply { writeBytes(jpg) }
+        val v = File.createTempFile("tfx", ".mp4").apply { writeBytes("VIDEO".toByteArray()) }
         assertFalse(Motion.alreadyMotion(f))
         Motion.join(f, v)
         val out = f.readBytes()
