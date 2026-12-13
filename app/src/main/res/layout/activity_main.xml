@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView style="@style/Header" android:text="Takeout folder (unzipped)" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <EditText android:id="@+id/src" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:singleLine="true" android:inputType="textUri" />
+                <Button android:id="@+id/pickSrc" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Browse" />
+            </LinearLayout>
+
+            <TextView style="@style/Header" android:text="Mode" />
+            <RadioGroup android:id="@+id/mode" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/modeCopy" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:checked="true" android:text="Copy to a new folder (safe)" />
+                <RadioButton android:id="@+id/modeInPlace" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Fix in place (overwrites originals)" />
+            </RadioGroup>
+
+            <LinearLayout android:id="@+id/outBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Header" android:text="Output folder" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <EditText android:id="@+id/dst" android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:singleLine="true" android:inputType="textUri" />
+                    <Button android:id="@+id/pickDst" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Browse" />
+                </LinearLayout>
+                <TextView style="@style/Header" android:text="Output layout" />
+                <RadioGroup android:id="@+id/layoutGroup" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <RadioButton android:id="@+id/keepFolders" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:checked="true" android:text="Keep Takeout's folders" />
+                    <RadioButton android:id="@+id/byMonth" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="Sort into Year/Month folders (skips duplicates)" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <TextView style="@style/Header" android:text="Write" />
+            <CheckBox android:id="@+id/optDate" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:checked="true" android:text="Date taken (EXIF + file date)" />
+            <CheckBox android:id="@+id/optGps" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:checked="true" android:text="GPS location" />
+            <CheckBox android:id="@+id/optDesc" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:checked="true" android:text="Description" />
+            <CheckBox android:id="@+id/optJoin" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:checked="true" android:text="Join motion photos (JPG + its short MP4)" />
+
+            <Button android:id="@+id/start" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="Start" />
+        </LinearLayout>
+    </ScrollView>
+
+    <ProgressBar android:id="@+id/bar" style="@android:style/Widget.Material.ProgressBar.Horizontal"
+        android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <TextView android:id="@+id/counter" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:fontFamily="monospace" android:textSize="12sp" />
+    <ScrollView android:id="@+id/logScroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="0.8"
+        android:background="?android:attr/colorBackgroundFloating" android:padding="6dp">
+        <TextView android:id="@+id/log" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:fontFamily="monospace" android:textSize="11sp" android:textIsSelectable="true" />
+    </ScrollView>
+</LinearLayout>
